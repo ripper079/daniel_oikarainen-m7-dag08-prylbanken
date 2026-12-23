@@ -70,6 +70,9 @@ export default function App() {
               path="/prylar/:id"  → medPrylar((prylar) => <PrylSida prylar={prylar} />)
               path="/om-oss"      → <OmOss />
               path="*"            → <HittasInte />   (matchar allt annat) */}
+          <Route path="/prylar/:id" element={ medPrylar((prylar) => ( <PrylSida prylar={prylar} /> )) } />
+          <Route path="/om-oss" element={ <OmOss /> } />
+          <Route path="*" element={<HittasInte />} />
         </Routes>
       </Layout>
     </LanProvider>
