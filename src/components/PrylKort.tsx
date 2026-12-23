@@ -5,6 +5,7 @@ import StatusBadge from "./StatusBadge.tsx";
 import Button from "./Button.tsx";
 import { useLan } from "../context/LanContext.tsx";
 import styles from "./PrylKort.module.css";
+import { Link } from "react-router";
 
 type PrylKortProps = {
   pryl: Pryl;
@@ -24,7 +25,7 @@ export default function PrylKort({ pryl, favorit, onToggleFavorit }: PrylKortPro
         {pryl.emoji}
       </div>
       {/* UPPGIFT: gör namnet till en länk: <h3><Link to={`/prylar/${pryl.id}`}>{pryl.namn}</Link></h3>  (import { Link } from "react-router") */}
-      <h3>{pryl.namn}</h3>
+      <h3><Link to={`/prylar/${pryl.id}`}>{pryl.namn}</Link></h3>
       <p className={styles.kategori}>{pryl.kategori}</p>
       <p className={styles.agare}>Ägare: {pryl.agare}</p>
       <p className={styles.pris}>{formatPris(pryl.prisPerDag)} per dag</p>
